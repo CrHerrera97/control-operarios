@@ -2,19 +2,23 @@
 
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli') {
+$esEjecucionCli = PHP_SAPI === 'cli';
+$descargaWebAutorizada = defined('REPORTE_SEMANAL_DESCARGA_WEB')
+    && REPORTE_SEMANAL_DESCARGA_WEB === true;
+
+if (!$esEjecucionCli && !$descargaWebAutorizada) {
     http_response_code(404);
     exit;
 }
 
 $zonaHoraria = new DateTimeZone('America/Bogota');
 
-if ($argc > 2) {
+if ($esEjecucionCli && $argc > 2) {
     fwrite(STDERR, "Uso: php reporte_semanal.php [lunes-de-la-semana YYYY-MM-DD]\n");
     exit(1);
 }
 
-if ($argc === 2) {
+if ($esEjecucionCli && $argc === 2) {
     $inicioSemana = DateTimeImmutable::createFromFormat('!Y-m-d', $argv[1], $zonaHoraria);
     $erroresFecha = DateTimeImmutable::getLastErrors();
 
@@ -658,4 +662,8 @@ $html = '<!doctype html><html lang="es"><head><meta charset="UTF-8">'
     . '<p class="nota">Los días futuros aparecen como pendientes y no se cuentan en el resumen.</p>'
     . '</footer></main></body></html>';
 
-fwrite(STDOUT, $html . PHP_EOL);
+if ($esEjecucionCli) {
+    fwrite(STDOUT, $html . PHP_EOL);
+} else {
+    echo $html . PHP_EOL;
+}
