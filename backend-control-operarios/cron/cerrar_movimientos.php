@@ -30,7 +30,7 @@ INSERT INTO movimientos
     (usuario_id, movimiento, obra, latitud, longitud, fotografia,
      ip_address, dispositivo_id, fecha_hora, notas)
 SELECT entrada.usuario_id, 'SALIDA', entrada.obra, entrada.latitud,
-       entrada.longitud, entrada.fotografia, entrada.ip_address,
+       entrada.longitud, NULL, entrada.ip_address,
     entrada.dispositivo_id, CURRENT_TIMESTAMP, 'NO REALIZÓ SALIDA'
 FROM movimientos AS entrada
 WHERE entrada.movimiento = 'ENTRADA'

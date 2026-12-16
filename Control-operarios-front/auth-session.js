@@ -22,9 +22,12 @@ function obtenerSesionActiva(rolRequerido) {
         return null;
     }
 
-    if (rolRequerido && usuario.rol !== rolRequerido) {
-        window.location.replace('login.html');
-        return null;
+    if (rolRequerido) {
+        const rolesPermitidos = Array.isArray(rolRequerido) ? rolRequerido : [rolRequerido];
+        if (!rolesPermitidos.includes(usuario.rol)) {
+            window.location.replace('login.html');
+            return null;
+        }
     }
 
     window.setTimeout(cerrarSesionLocal, DURACION_SESION_MS - tiempoTranscurrido);

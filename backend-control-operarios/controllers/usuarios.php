@@ -112,8 +112,8 @@ class UsuariosController
 
         if (array_key_exists('rol', $datos)) {
             $rol = strtoupper(trim((string) $datos['rol']));
-            if (!in_array($rol, ['ADMIN', 'OPERARIO'], true)) {
-                throw new InvalidArgumentException('El rol debe ser ADMIN u OPERARIO.');
+            if (!in_array($rol, ['ADMIN', 'OPERARIO', 'ADMINISTRATIVO'], true)) {
+                throw new InvalidArgumentException('El rol debe ser ADMIN, OPERARIO o ADMINISTRATIVO.');
             }
             $campos[] = 'rol = :rol';
             $valores[':rol'] = $rol;
@@ -172,8 +172,8 @@ class UsuariosController
             throw new InvalidArgumentException('El nombre completo no es válido.');
         }
 
-        if (!in_array($rol, ['ADMIN', 'OPERARIO'], true)) {
-            throw new InvalidArgumentException('El rol debe ser ADMIN u OPERARIO.');
+        if (!in_array($rol, ['ADMIN', 'OPERARIO', 'ADMINISTRATIVO'], true)) {
+            throw new InvalidArgumentException('El rol debe ser ADMIN, OPERARIO o ADMINISTRATIVO.');
         }
     }
 }

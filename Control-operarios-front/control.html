@@ -227,7 +227,7 @@
     let precision = null;
     let fotoSeleccionada = null;
     let fotoBase64 = null;
-    const usuarioSesion = obtenerSesionActiva("OPERARIO");
+    const usuarioSesion = obtenerSesionActiva(["OPERARIO", "ADMINISTRATIVO"]);
 
     if (window.location.protocol === "file:") {
         window.location.replace("login.html");

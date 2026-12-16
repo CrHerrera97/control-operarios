@@ -200,7 +200,8 @@
 		registrosPagina.forEach(function(registro) {
 			const fila = document.createElement("tr");
 			const claseMovimiento = registro.tipo === "ENTRADA" ? "entrada" : "salida";
-			const fotoSrc = `data:image/jpeg;base64,${registro.fotografia}`;
+			const tieneFoto = typeof registro.fotografia === "string" && registro.fotografia !== "";
+			const fotoSrc = tieneFoto ? `data:image/jpeg;base64,${registro.fotografia}` : "";
 			fila.innerHTML = `
 				<td>${escapar(registro.persona)}</td>
 				<td class="movimiento ${claseMovimiento}">${escapar(registro.tipo)}</td>
@@ -210,7 +211,7 @@
 				<td>${Number(registro.longitud).toFixed(6)}</td>
 				<td>${escapar(registro.ip_address || "No disponible")}</td>
 				<td><a class="mapa-enlace" href="https://www.google.com/maps?q=${Number(registro.latitud)},${Number(registro.longitud)}" target="_blank" rel="noopener noreferrer">Ver mapa</a></td>
-				<td><a class="foto-link" href="#" data-imagen="${fotoSrc}" aria-label="Ver foto de ${escapar(registro.persona)}"><img class="foto" src="${fotoSrc}" alt="Foto de ${escapar(registro.persona)}"></a></td>
+				<td>${tieneFoto ? `<a class="foto-link" href="#" data-imagen="${fotoSrc}" aria-label="Ver foto de ${escapar(registro.persona)}"><img class="foto" src="${fotoSrc}" alt="Foto de ${escapar(registro.persona)}"></a>` : "Sin foto"}</td>
 				<td>${new Date(registro.fecha_hora).toLocaleString("es-ES")}</td>
 				<td><button class="eliminar-registro" type="button" data-id="${Number(registro.id)}" data-persona="${escapar(registro.persona)}">Eliminar</button></td>`;
 			cuerpo.appendChild(fila);
