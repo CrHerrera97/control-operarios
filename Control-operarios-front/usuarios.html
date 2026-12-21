@@ -105,10 +105,13 @@
     </div>
 </dialog>
 
-<script src="auth-session.js"></script>
+<script src="auth-session.js?v=20261221"></script>
 <script>
     const URL_USUARIOS = 'https://asistencia.rhelectronics.com.co/backend-control-operarios/controllers/usuarios.php';
     const sesion = obtenerSesionActiva('ADMIN');
+    if (sesion) {
+        verificarSesionServidor();
+    }
     const listaUsuarios = document.getElementById('listaUsuarios');
     const usuariosVacios = document.getElementById('usuariosVacios');
     const contadorUsuarios = document.getElementById('contadorUsuarios');

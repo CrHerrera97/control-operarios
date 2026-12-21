@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Acceso | Control de operarios</title>
     <style>
         :root {
@@ -122,6 +125,7 @@
 
     <script>
         const URL_LOGIN = 'https://asistencia.rhelectronics.com.co/backend-control-operarios/controllers/login.php';
+        const URL_SESION = 'https://asistencia.rhelectronics.com.co/backend-control-operarios/controllers/sesion.php';
         const formularioLogin = document.getElementById('formularioLogin');
         const mensajeLogin = document.getElementById('mensajeLogin');
         const botonLogin = formularioLogin.querySelector('button[type="submit"]');
@@ -148,6 +152,17 @@
 
                 localStorage.setItem('usuarioSesion', JSON.stringify(resultado.usuario));
                 localStorage.setItem('sesionIniciadaEn', String(Date.now()));
+
+                const sesionConfirmada = await fetch(URL_SESION, {
+                    method: 'GET',
+                    credentials: 'include',
+                    cache: 'no-store'
+                });
+                const estadoSesion = await sesionConfirmada.json();
+                if (!sesionConfirmada.ok || !estadoSesion.exito) {
+                    throw new Error(estadoSesion.mensaje || 'La sesión no pudo confirmarse.');
+                }
+
                 window.location.href = resultado.usuario.rol === 'ADMIN' ? 'admin.html' : 'control.html';
             } catch (error) {
                 mensajeLogin.textContent = error.message || 'No se pudo conectar con el servidor.';

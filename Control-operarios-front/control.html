@@ -218,7 +218,7 @@
 </div>
 
 
-<script src="auth-session.js"></script>
+<script src="auth-session.js?v=20261221"></script>
 <script>
 
     const URL_MOVIMIENTOS = 'https://asistencia.rhelectronics.com.co/backend-control-operarios/controllers/movimientos.php';
@@ -237,6 +237,7 @@
         document.getElementById("personaSesion").textContent = usuarioSesion.nombre_completo;
         document.getElementById("obraActual").textContent = "Cargando obra...";
         cargarEstadoObraActual();
+        verificarSesionServidor();
     }
 
     async function cargarEstadoObraActual() {

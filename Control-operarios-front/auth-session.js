@@ -1,4 +1,5 @@
 const DURACION_SESION_MS = 2 * 60 * 60 * 1000;
+const URL_SESION = 'https://asistencia.rhelectronics.com.co/backend-control-operarios/controllers/sesion.php';
 
 function cerrarSesionLocal() {
     localStorage.removeItem('usuarioSesion');
@@ -32,4 +33,23 @@ function obtenerSesionActiva(rolRequerido) {
 
     window.setTimeout(cerrarSesionLocal, DURACION_SESION_MS - tiempoTranscurrido);
     return usuario;
+}
+
+async function verificarSesionServidor() {
+    try {
+        const respuesta = await fetch(URL_SESION, {
+            method: 'GET',
+            credentials: 'include',
+            cache: 'no-store'
+        });
+        const resultado = await respuesta.json();
+        if (!respuesta.ok || !resultado.exito) {
+            cerrarSesionLocal();
+            return null;
+        }
+        return resultado.usuario;
+    } catch (error) {
+        cerrarSesionLocal();
+        return null;
+    }
 }
