@@ -20,6 +20,8 @@ if (in_array($origen, $origenesPermitidos, true)) {
 }
 
 header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store, no-cache, must-revalidate');
+header('Pragma: no-cache');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     header('Access-Control-Allow-Methods: POST, OPTIONS');
@@ -48,6 +50,8 @@ try {
         trim((string) ($datos['usuario'] ?? '')),
         (string) ($datos['contrasena'] ?? '')
     );
+
+    session_write_close();
 
     echo json_encode([
         'exito' => true,
