@@ -100,29 +100,6 @@ class MovimientosController
                     );
                 }
 
-                if ($movimiento === 'SALIDA' && $dispositivoId !== null) {
-                    $consultaEntrada = $this->pdo->prepare(
-                        'SELECT dispositivo_id
-                         FROM movimientos
-                         WHERE usuario_id = :usuario_id AND movimiento = \'ENTRADA\'
-                         ORDER BY fecha_hora DESC, id DESC
-                         LIMIT 1
-                         FOR UPDATE'
-                    );
-                    $consultaEntrada->bindValue(':usuario_id', $usuarioId, PDO::PARAM_INT);
-                    $consultaEntrada->execute();
-                    $entradaAbierta = $consultaEntrada->fetch();
-
-                    if (
-                        $entradaAbierta !== false
-                        && $entradaAbierta['dispositivo_id'] !== null
-                        && !hash_equals((string) $entradaAbierta['dispositivo_id'], $dispositivoId)
-                    ) {
-                        throw new InvalidArgumentException(
-                            'La salida debe registrarse desde el mismo dispositivo donde se registró la entrada.'
-                        );
-                    }
-                }
             } elseif ($movimiento === 'SALIDA') {
                 throw new InvalidArgumentException('No hay una entrada previa para registrar la salida.');
             }
