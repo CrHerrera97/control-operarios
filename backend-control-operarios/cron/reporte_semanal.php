@@ -165,59 +165,45 @@ foreach ($operarios as $usuarioId => $nombre) {
             continue;
         }
 
-        $turnos = [];
-        $indiceTurnoAbierto = null;
-        $salidasSinEntrada = [];
+        $primeraEntrada = null;
+        $ultimaSalida = null;
 
         foreach ($movimientos as $movimiento) {
             $hora = substr($movimiento['fecha_hora'], 11, 5);
 
             if ($movimiento['movimiento'] === 'ENTRADA') {
-                $indiceTurnoAbierto = null;
-                $turnos[] = ['entrada' => $hora, 'salida' => null];
-                $indiceTurnoAbierto = count($turnos) - 1;
+                if ($primeraEntrada === null) {
+                    $primeraEntrada = $hora;
+                }
                 continue;
             }
 
             $esCierreAutomatico = trim($movimiento['notas']) === 'NO REALIZÓ SALIDA';
             if ($esCierreAutomatico) {
-                $indiceTurnoAbierto = null;
                 continue;
             }
 
-            if ($indiceTurnoAbierto === null) {
-                $salidasSinEntrada[] = $hora;
-                continue;
-            }
-
-            $turnos[$indiceTurnoAbierto]['salida'] = $hora;
-            $indiceTurnoAbierto = null;
+            $ultimaSalida = $hora;
         }
 
-        $contenidoHtml = '';
-        $jornadaCompleta = $turnos !== [] && $salidasSinEntrada === [];
+        if ($primeraEntrada !== null) {
+            $contenidoHtml = '<div class="turno"><span>Entrada: '
+                . $escaparHtml($primeraEntrada) . '</span>';
 
-        foreach ($turnos as $turno) {
-            $contenidoHtml .= '<div class="turno"><span>Entrada: '
-                . $escaparHtml($turno['entrada']) . '</span>';
-
-            if ($turno['salida'] === null) {
+            if ($ultimaSalida === null) {
                 $contenidoHtml .= '<span class="sin-salida">Sin salida</span></div>';
                 $conteos['entradas_sin_salida']++;
                 $jornadaCompleta = false;
             } else {
                 $contenidoHtml .= '<span>Salida: '
-                    . $escaparHtml($turno['salida']) . '</span></div>';
+                    . $escaparHtml($ultimaSalida) . '</span></div>';
+                $jornadaCompleta = true;
             }
-        }
-
-        foreach ($salidasSinEntrada as $hora) {
-            $contenidoHtml .= '<div class="turno sin-entrada"><span>Salida: '
-                . $escaparHtml($hora) . '</span><span>Sin entrada</span></div>';
+        } elseif ($ultimaSalida !== null) {
+            $contenidoHtml = '<div class="turno sin-entrada"><span>Salida: '
+                . $escaparHtml($ultimaSalida) . '</span><span>Sin entrada</span></div>';
             $jornadaCompleta = false;
-        }
-
-        if ($contenidoHtml === '') {
+        } else {
             $contenidoHtml = '<span>Sin turno asociado</span>';
             $jornadaCompleta = false;
         }
