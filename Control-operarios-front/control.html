@@ -299,7 +299,7 @@
         }
 
         status.innerHTML =
-            "📍 Obteniendo ubicación...";
+            "📍 Obteniendo ubicación puede tardar hasta 30 segundos... ";
 
         navigator.geolocation.getCurrentPosition(
 
@@ -370,8 +370,8 @@
 
             {
                 enableHighAccuracy: true,
-                timeout: 10000,
-                maximumAge: 0
+                timeout: 30000,
+                maximumAge: 60000
             }
 
         );
